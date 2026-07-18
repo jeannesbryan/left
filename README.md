@@ -133,4 +133,4 @@ Current release: **1.0.0**
 ## Credits
 
 - Built for [HTMLy](https://github.com/danpros/htmly)
-- Built on [Marx](https://github.com/mblode/marx) by Matthew Blode
+- Built on [Marx](https://github.com/mblode/marx)
