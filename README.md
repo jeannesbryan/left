@@ -132,10 +132,5 @@ Current release: **1.0.0**
 
 ## Credits
 
-- **Left** by [Jeannes Bryan](https://github.com/jeannesbryan)
 - Built for [HTMLy](https://github.com/danpros/htmly)
 - Built on [Marx](https://github.com/mblode/marx) by Matthew Blode
-
-## Repository
-
-https://github.com/jeannesbryan/left
