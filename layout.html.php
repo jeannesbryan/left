@@ -18,8 +18,8 @@ $leftBrandInitials = strtoupper($leftBrandInitials ?: 'HT');
 	<meta name="theme-color" content="#b91c1c">
 	<?php echo head_contents(); ?>
 	<?php if (isset($metatags)) echo $metatags; ?>
-	<link rel="stylesheet" href="<?php echo theme_path(); ?>css/marx.min.css?v=4.1.1">
-	<link rel="stylesheet" href="<?php echo theme_path(); ?>css/style.css?v=1.0.0">
+	<link rel="stylesheet" href="<?php echo theme_path(); ?>css/marx.min.css?v=5.3.0">
+	<link rel="stylesheet" href="<?php echo theme_path(); ?>css/style.css?v=1.1.0">
 </head>
 <body<?php if (!empty($bodyclass)): ?> class="<?php echo $bodyclass; ?>"<?php endif; ?> itemscope="itemscope" itemtype="https://schema.org/Blog">
 	<div class="visually-hidden" aria-hidden="true">
@@ -98,7 +98,7 @@ $leftBrandInitials = strtoupper($leftBrandInitials ?: 'HT');
 		</div>
 	</footer>
 
-	<script src="<?php echo theme_path(); ?>js/theme.js?v=1.0.0"></script>
+	<script src="<?php echo theme_path(); ?>js/theme.js?v=1.1.0"></script>
 	<?php if (analytics()): ?><?php echo analytics(); ?><?php endif; ?>
 </body>
 </html>

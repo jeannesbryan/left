@@ -1,136 +1,68 @@
-# Left
+# Left for HTMLy
 
-**Left** is a bold red-and-gold editorial theme for [HTMLy](https://github.com/danpros/htmly), built on [Marx](https://github.com/mblode/marx), the classless CSS reset by Matthew Blode.
+Left is a bold red-and-gold editorial theme for HTMLy, built on Marx, the classless CSS reset by Matthew Blode. It combines warm paper textures, a strong header, card-based post listings, serif long-form typography, responsive navigation, centered social links, and a dependency-free article image lightbox.
 
-It combines warm paper textures, strong typography, card-based post listings, responsive navigation, and a lightweight image lightbox while keeping HTMLy's native theme structure and features intact.
+Repository: https://github.com/jeannesbryan/left
 
-![Left theme preview](screenshot.jpg)
+## Install
 
-## Features
+1. Extract the ZIP.
+2. Upload the `left` folder to your HTMLy `themes/` directory.
+3. In HTMLy Admin, open **Config** and select **Left** as the active theme.
+4. Save the configuration and clear HTMLy's cache if an older theme version is still rendered.
 
-- Red-and-gold editorial design with a warm paper-style background.
-- Responsive layout for desktop, tablet, and mobile.
-- Navbar brand automatically generated from the initials of the HTMLy Blog Title.
-- Native HTMLy navigation and search.
-- Homepage hero using the configured blog title, tagline, and description.
-- Card-based post listing with date, estimated reading time, category, excerpt, and tags.
-- Clear `min read` metadata.
-- Styled breadcrumbs, categories, links, and article navigation.
-- Serif typography optimized for long-form reading.
-- Support for HTMLy's image, YouTube, SoundCloud, quote, and link post types.
-- Click-to-expand article image lightbox with keyboard and `Esc` support.
-- Previous/next post navigation and related posts.
-- Author/profile pages and static pages.
-- Centered social links and HTMLy credit in the footer.
-- Theme-colored browser UI through `theme-color` metadata.
-- Custom red-and-gold scrollbar styling.
-- Optional HTMLy widgets for recent posts, popular posts, archive, categories, and tag cloud.
-- Local assets only; no CDN is required by the theme.
-
-## Installation
-
-1. Download or clone this repository.
-2. Copy the `left` directory into your HTMLy `themes/` directory.
-3. Open the HTMLy Admin panel.
-4. Go to **Config** and select **Left** as the active theme.
-5. Save the configuration.
-6. Clear the HTMLy and browser cache if an older version is still being displayed.
-
-The resulting directory should look like this:
+Expected path:
 
 ```text
-HTMLy/
-└── themes/
-    └── left/
-        ├── css/
-        │   ├── marx.min.css
-        │   └── style.css
-        ├── js/
-        │   └── theme.js
-        ├── 404.html.php
-        ├── 404-search.html.php
-        ├── layout.html.php
-        ├── main.html.php
-        ├── no-posts.html.php
-        ├── post.html.php
-        ├── profile.html.php
-        ├── static.html.php
-        ├── substatic.html.php
-        ├── screenshot.jpg
-        ├── theme.json
-        └── THIRD-PARTY-LICENSE.md
+themes/
+└── left/
+    ├── css/
+    │   ├── marx.min.css
+    │   └── style.css
+    ├── js/
+    │   └── theme.js
+    ├── 404.html.php
+    ├── 404-search.html.php
+    ├── layout.html.php
+    ├── main.html.php
+    ├── no-posts.html.php
+    ├── post.html.php
+    ├── profile.html.php
+    ├── static.html.php
+    ├── substatic.html.php
+    └── theme.json
 ```
 
-## Theme settings
+## Design
 
-Left exposes several optional widgets through HTMLy's theme configuration:
-
-- Recent Posts
-- Popular Posts
-- Archive
-- Category List
-- Tag Cloud
-
-The Popular Posts widget requires HTMLy's views counter to be enabled.
+- Deep red and gold visual palette with a warm paper-style background.
+- Initial-only navbar branding derived from the HTMLy Blog Title.
+- Responsive primary navigation and native HTMLy search.
+- Editorial homepage hero and card-based post list.
+- Clear post metadata with `min read`, categories, tags, and breadcrumbs.
+- Serif typography for long-form article content.
+- Centered HTMLy social links and footer credit.
+- Click-to-expand article image lightbox with keyboard and Escape support.
+- Responsive layouts for desktop and mobile.
 
 ## HTMLy compatibility
 
-Left uses HTMLy's standard PHP theme templates and native helpers rather than replacing core functionality.
-
-The theme keeps support for:
-
-- Native menus and search.
-- Categories and tags.
-- Breadcrumbs.
-- Post excerpts and reading time.
-- Author profiles.
-- Static pages and subpages.
-- Related posts.
-- Previous and next post navigation.
-- Edit links for authenticated administrators.
-- Comments and analytics configured through HTMLy.
-- HTMLy's built-in social links.
-- Optional theme widgets.
-
-`substatic.html.php` is included as a compatible fallback for static subpages.
+- Uses HTMLy's standard PHP theme templates and native helpers.
+- Supports HTMLy's built-in image, YouTube, SoundCloud, quote, and link post types.
+- Keeps breadcrumbs, author/profile pages, related posts, previous/next navigation, edit links, comments, analytics, social links, and optional widgets.
+- Includes `substatic.html.php` as a compatible fallback for static subpages.
+- Uses only a small local JavaScript file for responsive navigation and the image lightbox.
+- Does not require a CDN.
 
 ## Marx CSS
 
-Left bundles **Marx 4.1.1** locally at:
+Left bundles Marx 5.3.0 locally as `css/marx.min.css`. The Marx stylesheet is kept as the upstream distribution and is used as the classless CSS foundation beneath Left's custom presentation layer in `css/style.css`.
 
-```text
-css/marx.min.css
-```
+Marx is created by Matthew Blode and distributed under the MIT License. Its license is included in `THIRD-PARTY-LICENSE.md`.
 
-The Marx stylesheet is kept as the upstream classless CSS foundation. Left's visual design and HTMLy-specific presentation are implemented separately in:
+### Marx 5 compatibility
 
-```text
-css/style.css
-```
+Marx 5 introduced cascade layers, zero-specificity base rules, a new `--marx-*` design-token API, and automatic light/dark color-scheme behavior. Left maps its red-and-gold palette to the new Marx tokens and explicitly keeps a light color scheme so the existing Left visual identity remains consistent. Left's own unlayered `css/style.css` continues to override the classless Marx foundation cleanly.
 
-Marx is created by Matthew Blode and distributed under the MIT License. The upstream license is included in `THIRD-PARTY-LICENSE.md`.
+Marx 5 targets modern Baseline 2024 browsers. Older browsers may not receive every modern enhancement, but the upstream stylesheet is designed to degrade to a readable light presentation.
 
-## JavaScript
-
-Left uses a small local JavaScript file only for progressive UI enhancements:
-
-- Responsive mobile navigation.
-- Article image lightbox.
-- Keyboard interaction for expandable images.
-
-The main content and navigation remain server-rendered by HTMLy.
-
-## Customization
-
-Most of the visual design can be adjusted through CSS variables near the top of `css/style.css`, including the primary red, gold accent, paper background, text colors, borders, and content width.
-
-After modifying CSS or metadata, clear any server-side optimization cache, HTMLy cache, and browser cache before checking the result.
-
-## Version
-
-Current release: **1.0.0**
-
-## Credits
-
-- Built for [HTMLy](https://github.com/danpros/htmly)
-- Built on [Marx](https://github.com/mblode/marx)

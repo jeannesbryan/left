@@ -1,4 +1,4 @@
-/* HTMLy Left Theme 1.0.0
+/* HTMLy Left Theme 1.1.0
  * Red-and-gold editorial interface for HTMLy.
  * Theme repository: https://github.com/jeannesbryan/left
  */
@@ -19,20 +19,32 @@
 	--left-blue: #1d4ed8;
 	--left-blue-hover: #1e40af;
 	--left-width: 820px;
-	--primary: var(--left-red);
-	--primary-400: var(--left-red-soft);
-	--primary-600: var(--left-red-deep);
-	--accent: var(--left-gold);
-	--red: var(--left-red-soft);
-	--red-600: var(--left-red-deep);
-	--yellow: var(--left-gold);
-	--grey: var(--left-soft);
-	--white: var(--left-surface);
-	--text: var(--left-text);
-	--secondary: var(--left-muted);
-	--dividers: var(--left-border);
-	--link-color: var(--left-blue);
-	--link-hover-color: var(--left-blue-hover);
+
+	/* Marx 5.3 compatibility layer. Marx v5 replaced the old unprefixed
+	 * variables with --marx-* design tokens and follows the OS color scheme
+	 * by default. Left intentionally keeps its original light red-and-gold UI. */
+	color-scheme: light;
+	--marx-leading: 1.5;
+	--marx-flow: 1.25rem;
+	--marx-measure: var(--left-width);
+	--marx-radius: 0;
+	--marx-font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--marx-bg: var(--left-paper);
+	--marx-text: var(--left-text);
+	--marx-muted: var(--left-muted);
+	--marx-disabled: rgba(117, 93, 86, .55);
+	--marx-border: var(--left-border);
+	--marx-surface: var(--left-soft);
+	--marx-primary: var(--left-red);
+	--marx-primary-strong: var(--left-red-deep);
+	--marx-on-primary: #fff4d6;
+	--marx-link: var(--left-red-deep);
+	--marx-link-hover: var(--left-red);
+	--marx-ring: var(--left-gold-deep);
+	--marx-danger: var(--left-red-soft);
+	--marx-success: #3f7d3a;
+	--marx-warning: var(--left-gold-deep);
+	--marx-mark: rgba(250, 204, 21, .45);
 }
 
 html {
