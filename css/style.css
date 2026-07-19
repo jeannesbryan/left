@@ -285,12 +285,19 @@ a:focus {
 }
 
 .breadcrumb {
+	align-items: baseline;
 	color: var(--left-red-deep);
+	display: flex;
+	flex-wrap: wrap;
 	font-size: .82rem;
+	gap: .35rem .5rem;
+	line-height: 1.55;
 	margin: 0 0 1.2rem;
+	min-width: 0;
 }
 
-.breadcrumb a {
+.breadcrumb a,
+.breadcrumb-current {
 	color: var(--left-red-deep);
 	text-decoration: none;
 }
@@ -299,6 +306,33 @@ a:focus {
 .breadcrumb a:focus {
 	color: var(--left-red);
 	text-decoration: none;
+}
+
+.breadcrumb-step {
+	align-items: baseline;
+	display: inline-flex;
+	gap: .5rem;
+	min-width: 0;
+}
+
+.breadcrumb-current-step {
+	flex: 1 1 18rem;
+}
+
+.breadcrumb-current {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.breadcrumb-separator {
+	color: var(--left-red);
+	flex: 0 0 auto;
+	font-weight: 700;
+}
+
+.breadcrumb-category {
+	display: inline-flex;
+	min-width: 0;
 }
 
 .breadcrumb ul,

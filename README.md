@@ -2,8 +2,6 @@
 
 Left is a bold red-and-gold editorial theme for HTMLy, built on Marx, the classless CSS reset by Matthew Blode. It combines warm paper textures, a strong header, card-based post listings, serif long-form typography, responsive navigation, centered social links, and a dependency-free article image lightbox.
 
-Repository: https://github.com/jeannesbryan/left
-
 ## Install
 
 1. Extract the ZIP.

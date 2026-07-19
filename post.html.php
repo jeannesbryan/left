@@ -1,8 +1,18 @@
 <?php if (!defined('HTMLY')) die('HTMLy'); ?>
 
-<?php if (!empty($breadcrumb)): ?>
-<nav class="breadcrumb" aria-label="Breadcrumb"><?php echo $breadcrumb; ?></nav>
-<?php endif; ?>
+<nav class="breadcrumb breadcrumb-post" aria-label="Breadcrumb">
+	<a class="breadcrumb-home" href="<?php echo site_url(); ?>">Home</a>
+	<?php if (!empty($p->category)): ?>
+	<span class="breadcrumb-step">
+		<span class="breadcrumb-separator" aria-hidden="true">&raquo;</span>
+		<span class="breadcrumb-category"><?php echo $p->category; ?></span>
+	</span>
+	<?php endif; ?>
+	<span class="breadcrumb-step breadcrumb-current-step">
+		<span class="breadcrumb-separator" aria-hidden="true">&raquo;</span>
+		<span class="breadcrumb-current" aria-current="page"><?php echo $p->title; ?></span>
+	</span>
+</nav>
 
 <?php if (login()) echo tab($p); ?>
 

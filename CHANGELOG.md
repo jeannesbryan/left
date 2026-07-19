@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1
+
+- Rebuilt the article breadcrumb markup for more predictable wrapping and spacing.
+- Grouped breadcrumb separators with their following items to prevent awkward visual breaks.
+- Improved long article-title wrapping on narrow screens while preserving Left's red link styling.
+
 ## 1.1.0
 
 - Updated the bundled Marx stylesheet from 4.1.1 to 5.3.0.
