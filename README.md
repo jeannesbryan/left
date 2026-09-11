@@ -54,7 +54,7 @@ themes/
 
 ## Marx CSS
 
-Left bundles Marx 5.3.0 locally as `css/marx.min.css`. The Marx stylesheet is kept as the upstream distribution and is used as the classless CSS foundation beneath Left's custom presentation layer in `css/style.css`.
+Left bundles Marx 5.3.2 locally as `css/marx.min.css`. The Marx stylesheet is kept as the upstream distribution and is used as the classless CSS foundation beneath Left's custom presentation layer in `css/style.css`.
 
 Marx is created by Matthew Blode and distributed under the MIT License. Its license is included in `THIRD-PARTY-LICENSE.md`.
 
