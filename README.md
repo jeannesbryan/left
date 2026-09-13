@@ -64,3 +64,9 @@ Marx 5 introduced cascade layers, zero-specificity base rules, a new `--marx-*` 
 
 Marx 5 targets modern Baseline 2024 browsers. Older browsers may not receive every modern enhancement, but the upstream stylesheet is designed to degrade to a readable light presentation.
 
+### Asset caching
+
+The three asset URLs in `layout.html.php` carry a cache-buster derived from each file's own modification time, so the value changes whenever the file does and stays put when it does not. Updating the theme is therefore enough on its own to invalidate a stale stylesheet or script; there is no version string to bump and nothing to purge by hand.
+
+If you edit `css/style.css`, `css/marx.min.css` or `js/theme.js` in place on a live site, the new URL is picked up on the next page render. Clear HTMLy's own page cache if an older page is still being served, since that cache stores the rendered HTML — including the old URL — rather than the assets.
+

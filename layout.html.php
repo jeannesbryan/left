@@ -11,6 +11,26 @@ if (count($leftBrandWords) >= 2) {
 	$leftBrandInitials = $leftInitial($leftBrandTitle, 2);
 }
 $leftBrandInitials = strtoupper($leftBrandInitials ?: 'HT');
+
+// Asset URL with a cache-buster derived from the file itself.
+//
+// Until 1.1.3 the buster was a version label written by hand - ?v=5.3.0,
+// ?v=1.1.1 - and labels drift away from the files they name. 1.1.2 replaced the
+// bundled Marx with 5.3.2 but left the label at ?v=5.3.0, so anyone who had
+// already cached that stylesheet went on being served Marx 5.3.0 and none of
+// the release reached them. Nothing in the theme could notice, because the two
+// values had no connection to each other.
+//
+// A file's modification time has that connection by construction: it changes
+// when the file changes, keeps the URL stable when it does not (so caching
+// still works), and cannot claim a version the file does not have. There is
+// nothing left to remember at release time.
+$leftAsset = static function ($path) {
+	$file = __DIR__ . '/' . $path;
+	return is_file($file)
+		? theme_path() . $path . '?v=' . filemtime($file)
+		: theme_path() . $path;
+};
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo blog_language(); ?>">
@@ -18,8 +38,8 @@ $leftBrandInitials = strtoupper($leftBrandInitials ?: 'HT');
 	<meta name="theme-color" content="#b91c1c">
 	<?php echo head_contents(); ?>
 	<?php if (isset($metatags)) echo $metatags; ?>
-	<link rel="stylesheet" href="<?php echo theme_path(); ?>css/marx.min.css?v=5.3.0">
-	<link rel="stylesheet" href="<?php echo theme_path(); ?>css/style.css?v=1.1.1">
+	<link rel="stylesheet" href="<?php echo $leftAsset('css/marx.min.css'); ?>">
+	<link rel="stylesheet" href="<?php echo $leftAsset('css/style.css'); ?>">
 </head>
 <body<?php if (!empty($bodyclass)): ?> class="<?php echo $bodyclass; ?>"<?php endif; ?> itemscope="itemscope" itemtype="https://schema.org/Blog">
 	<div class="visually-hidden" aria-hidden="true">
@@ -98,7 +118,7 @@ $leftBrandInitials = strtoupper($leftBrandInitials ?: 'HT');
 		</div>
 	</footer>
 
-	<script src="<?php echo theme_path(); ?>js/theme.js?v=1.1.1"></script>
+	<script src="<?php echo $leftAsset('js/theme.js'); ?>"></script>
 	<?php if (analytics()): ?><?php echo analytics(); ?><?php endif; ?>
 </body>
 </html>
