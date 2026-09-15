@@ -70,3 +70,9 @@ The three asset URLs in `layout.html.php` carry a cache-buster derived from each
 
 If you edit `css/style.css`, `css/marx.min.css` or `js/theme.js` in place on a live site, the new URL is picked up on the next page render. Clear HTMLy's own page cache if an older page is still being served, since that cache stores the rendered HTML — including the old URL — rather than the assets.
 
+## License
+
+The Left theme is released under the MIT License. See `LICENSE`.
+
+Marx is a separate work by Matthew Blode, also distributed under the MIT
+License; its notice is kept in `THIRD-PARTY-LICENSE.md`.
