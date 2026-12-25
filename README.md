@@ -45,6 +45,12 @@ themes/
 
 ## HTMLy compatibility
 
+**Tested with HTMLy up to v3.1.2** (December 2026, PHP 8.3).
+
+HTMLy v3.1.2 required no theme change. It is a security and maintenance release: directory traversal hardening in admin file operations, `die` after login redirects on admin routes, and canonical URLs on paginated pages. None of those change a template variable or helper signature Left uses. The canonical fix is produced by HTMLy's own `generate_meta()` inside `$metatags`, which Left prints unchanged, so Left picks it up automatically.
+
+Verification against the real HTMLy codebase covered 18 requests on v3.1.1 and v3.1.2: index, pagination, post, static page, subpage, author profile, category, tag, search, archive, 404, RSS and theme assets. All responded as expected with no PHP warnings or notices.
+
 - Uses HTMLy's standard PHP theme templates and native helpers.
 - Supports HTMLy's built-in image, YouTube, SoundCloud, quote, and link post types.
 - Keeps breadcrumbs, author/profile pages, related posts, previous/next navigation, edit links, comments, analytics, social links, and optional widgets.
